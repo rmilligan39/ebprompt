@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Fedeli Group — Employee Benefits Prompt Gallery</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+:root{--gold:#AD9551;--gold-light:#c9b070;--gold-dim:#7a6935;--black:#ffffff;--charcoal:#f4f0eb;--muted:#888070;--border:#d9d0c0;--surface:#ffffff;--surface2:#f4f0eb;--white:#1a1a1a;--blue:#4a90b8;--green:#5a9e72;--amber:#c87e3a;--purple:#7a6ab8;--rose:#b87a6a;--teal:#4a9e9e;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.6;min-height:100vh;}
+.site-header{background:var(--charcoal);border-bottom:1px solid var(--border);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;}
+.logo-lockup{display:flex;align-items:center;gap:14px;}
+.logo-mark{width:36px;height:36px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--black);letter-spacing:-1px;}
+.logo-text{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:#1a1a1a;line-height:1.2;}
+.logo-sub{font-size:10px;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;}
+.header-badge{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dim);padding:4px 12px;border-radius:2px;}
+.hero{padding:60px 40px 40px;border-bottom:1px solid var(--border);background:linear-gradient(160deg,var(--charcoal) 0%,#ffffff 60%);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(ellipse,rgba(173,149,81,.08) 0%,transparent 70%);pointer-events:none;}
+.hero-eyebrow{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);font-weight:700;line-height:1.15;color:var(--white);margin-bottom:16px;max-width:600px;}
+.hero p{font-size:15px;color:var(--muted);max-width:560px;line-height:1.7;margin-bottom:32px;}
+.hero-stats{display:flex;gap:40px;}
+.stat{display:flex;flex-direction:column;gap:2px;}
+.stat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:600;color:var(--gold);}
+.stat-label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;}
+.main{display:flex;min-height:calc(100vh - 64px);}
+.sidebar{width:260px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:28px 0;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+.sidebar-section{margin-bottom:28px;}
+.sidebar-label{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:0 20px;margin-bottom:8px;}
+.filter-btn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 20px;background:none;border:none;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;text-align:left;transition:all .15s;border-left:2px solid transparent;}
+.filter-btn:hover{color:var(--white);background:var(--surface2);}
+.filter-btn.active{color:var(--gold);border-left-color:var(--gold);background:rgba(173,149,81,.07);}
+.filter-btn .count{margin-left:auto;font-size:11px;background:var(--border);color:var(--muted);padding:1px 7px;border-radius:10px;min-width:22px;text-align:center;}
+.filter-btn.active .count{background:rgba(173,149,81,.2);color:var(--gold);}
+.filter-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.content{flex:1;padding:32px 40px;max-width:980px;}
+.content-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.results-label{font-size:12px;color:var(--muted);}
+.results-label span{color:var(--white);font-weight:500;}
+.search-box{position:relative;}
+.search-box input{background:var(--surface);border:1px solid var(--border);color:var(--white);font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 14px 8px 36px;border-radius:4px;width:220px;outline:none;transition:border-color .2s;}
+.search-box input:focus{border-color:var(--gold-dim);}
+.search-box input::placeholder{color:var(--muted);}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;}
+.cards-grid{display:grid;gap:20px;}
+.prompt-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:border-color .2s,box-shadow .2s;animation:fadeUp .3s ease backwards;}
+.prompt-card:hover{border-color:var(--gold-dim);box-shadow:0 4px 24px rgba(0,0,0,.3);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card-header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:16px;cursor:pointer;}
+.card-icon{width:42px;height:42px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;margin-top:2px;}
+.card-meta{flex:1;min-width:0;}
+.card-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--white);margin-bottom:5px;line-height:1.3;}
+.card-desc{font-size:13px;color:var(--muted);line-height:1.5;}
+.card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.tag{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:2px;border:1px solid transparent;}
+.t-am{background:rgba(74,144,184,.12);color:var(--blue);border-color:rgba(74,144,184,.25);}
+.t-ae{background:rgba(90,158,114,.12);color:var(--green);border-color:rgba(90,158,114,.25);}
+.t-da{background:rgba(200,126,58,.12);color:var(--amber);border-color:rgba(200,126,58,.25);}
+.t-quick{background:rgba(90,158,114,.15);color:#7acea0;border-color:rgba(90,158,114,.3);}
+.t-std{background:rgba(173,149,81,.12);color:var(--gold);border-color:rgba(173,149,81,.25);}
+.t-adv{background:rgba(200,126,58,.15);color:#e09a5a;border-color:rgba(200,126,58,.3);}
+.t-fedeli{background:rgba(173,149,81,.18);color:var(--gold-light);border-color:var(--gold-dim);}
+.t-spd{background:rgba(122,106,184,.12);color:#9a8ad8;border-color:rgba(122,106,184,.25);}
+.t-sbc{background:rgba(184,122,106,.12);color:#d8a090;border-color:rgba(184,122,106,.25);}
+.t-renewal{background:rgba(74,158,158,.12);color:var(--teal);border-color:rgba(74,158,158,.25);}
+.t-comms{background:rgba(90,200,140,.1);color:#80d4a8;border-color:rgba(90,200,140,.2);}
+.t-cost{background:rgba(200,126,58,.1);color:#dda060;border-color:rgba(200,126,58,.2);}
+.t-carrier{background:rgba(184,122,106,.15);color:#e0aa9a;border-color:rgba(184,122,106,.3);}
+.t-claims{background:rgba(180,80,80,.12);color:#e09090;border-color:rgba(180,80,80,.25);}
+.t-excel{background:rgba(33,115,70,.12);color:#1e7145;border-color:rgba(33,115,70,.3);}
+.expand-toggle{font-size:18px;color:var(--muted);transition:transform .25s,color .2s;flex-shrink:0;margin-top:2px;}
+.card-header:hover .expand-toggle{color:var(--gold);}
+.prompt-card.expanded .expand-toggle{transform:rotate(180deg);color:var(--gold);}
+.card-body{display:none;}
+.prompt-card.expanded .card-body{display:block;}
+.card-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--surface2);padding:0 24px;}
+.card-tab{font-size:12px;font-weight:500;padding:10px 14px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s;}
+.card-tab:hover{color:var(--white);}
+.card-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+.up{padding:22px 24px;}
+.us{margin-bottom:20px;}
+.us:last-child{margin-bottom:0;}
+.ut{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.ug{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.ui{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:12px 14px;}
+.uil{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.uiv{font-size:13px;color:var(--white);line-height:1.4;}
+.sl{display:flex;flex-direction:column;gap:8px;}
+.step{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.5;}
+.sn{width:22px;height:22px;background:rgba(173,149,81,.15);border:1px solid var(--gold-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--gold);flex-shrink:0;margin-top:1px;}
+.tip{background:rgba(173,149,81,.07);border:1px solid rgba(173,149,81,.2);border-radius:4px;padding:12px 14px;font-size:13px;color:var(--muted);line-height:1.5;}
+.tip strong{color:var(--gold);}
+.pp{padding:0;}
+.ptb{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 10px 24px;background:var(--surface2);border-bottom:1px solid var(--border);}
+.ptl{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.08em;}
+.cb{display:flex;align-items:center;gap:6px;background:none;border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;padding:5px 12px;border-radius:3px;cursor:pointer;transition:all .15s;}
+.cb:hover{border-color:var(--gold-dim);color:var(--gold);}
+.cb.copied{border-color:var(--green);color:var(--green);}
+.ptw{max-height:480px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent;background:#faf8f4;}
+.ptw::-webkit-scrollbar{width:5px;}
+.ptw::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+.pt{font-family:'DM Mono',monospace;font-size:12.5px;line-height:1.65;color:#3a3530;padding:22px 24px;white-space:pre-wrap;word-break:break-word;}
+.pt .ph{color:var(--gold);font-weight:500;background:rgba(173,149,81,.1);border-radius:2px;padding:0 2px;}
+.pt .hd{color:#2a6496;font-weight:500;}
+.pt .cm{color:#888070;font-style:italic;}
+.sd{display:flex;align-items:center;gap:14px;margin:32px 0 20px;}
+.sdl{flex:1;height:1px;background:var(--border);}
+.sdt{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+.no-results{text-align:center;padding:80px 40px;color:var(--muted);display:none;}
+.no-results h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--white);margin-bottom:8px;}
+.site-footer{border-top:1px solid var(--border);padding:24px 40px;display:flex;align-items:center;justify-content:space-between;background:var(--surface);}
+.site-footer .fl{font-size:12px;color:var(--muted);}
+.site-footer .fl strong{color:var(--gold);}
+.site-footer .fr{font-size:11px;color:var(--border);}
+@media(max-width:780px){.sidebar{display:none;}.content{padding:20px;}.hero{padding:36px 20px;}.hero-stats{gap:24px;}.ug{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo-lockup">
+    <div class="logo-mark">TF</div>
+    <div><div class="logo-text">The Fedeli Group</div><div class="logo-sub">Employee Benefits</div></div>
+  </div>
+  <div class="header-badge">Prompt Gallery · Internal Use</div>
+</header>
+
+<div class="hero">
+  <div class="hero::before"></div>
+  <div class="hero-eyebrow">AI-Powered Benefits Analysis</div>
+  <h1>Employee Benefits<br>Prompt Gallery</h1>
+  <p>Production-ready AI prompts for Account Managers, Account Executives, and Data Analysts — covering plan document analysis, renewals, cost modeling, client communications, and claims support.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">11</span><span class="stat-label">Prompts</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Roles</span></div>
+    <div class="stat"><span class="stat-num">7</span><span class="stat-label">Workflows</span></div>
+  </div>
+</div>
+
+<div class="main">
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-label">Filter by Role</div>
+    <button class="filter-btn active" data-filter="all"><span class="filter-dot" style="background:var(--gold)"></span>All Prompts<span class="count">11</span></button>
+    <button class="filter-btn" data-filter="am"><span class="filter-dot" style="background:var(--blue)"></span>Account Manager<span class="count">9</span></button>
+    <button class="filter-btn" data-filter="ae"><span class="filter-dot" style="background:var(--green)"></span>Account Executive<span class="count">9</span></button>
+    <button class="filter-btn" data-filter="da"><span class="filter-dot" style="background:var(--amber)"></span>Data Analyst<span class="count">5</span></button>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Filter by Workflow</div>
+    <button class="filter-btn" data-filter="spd-sbc"><span class="filter-dot" style="background:var(--purple)"></span>SPD vs SBC<span class="count">3</span></button>
+    <button class="filter-btn" data-filter="sbc-sbc"><span class="filter-dot" style="background:var(--rose)"></span>SBC vs SBC<span class="count">2</span></button>
+    <button class="filter-btn" data-filter="renewal"><span class="filter-dot" style="background:var(--teal)"></span>Renewal Analysis<span class="count">1</span></button>
+    <button class="filter-btn" data-filter="comms"><span class="filter-dot" style="background:var(--green)"></span>Employee Comms<span class="count">1</span></button>
+    <button class="filter-btn" data-filter="cost"><span class="filter-dot" style="background:var(--amber)"></span>Cost Modeling<span class="count">1</span></button>
+    <button class="filter-btn" data-filter="carrier"><span class="filter-dot" style="background:var(--rose)"></span>Carrier Ops<span class="count">1</span></button>
+    <button class="filter-btn" data-filter="claims"><span class="filter-dot" style="background:#b45050"></span>Claims Support<span class="count">1</span></button>
+    <button class="filter-btn" data-filter="excel"><span class="filter-dot" style="background:#1e7145"></span>Excel Prompts<span class="count">1</span></button>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Complexity</div>
+    <button class="filter-btn" data-filter="quick"><span class="filter-dot" style="background:var(--green)"></span>Quick Use<span class="count">2</span></button>
+    <button class="filter-btn" data-filter="standard"><span class="filter-dot" style="background:var(--gold)"></span>Standard<span class="count">6</span></button>
+    <button class="filter-btn" data-filter="advanced"><span class="filter-dot" style="background:var(--amber)"></span>Advanced<span class="count">2</span></button>
+  </div>
+</aside>
+
+<div class="content">
+  <div class="content-header">
+    <div class="results-label">Showing <span id="vc">11</span> of 11 prompts</div>
+    <div class="search-box"><span class="search-icon">⌕</span><input type="text" id="si" placeholder="Search prompts…"></div>
+  </div>
+
+  <div class="cards-grid" id="cg">
+
+    <!-- ═══ PLAN DOCUMENT ANALYSIS ════════════════════════════ -->
+    <div class="sd" data-sd><div class="sdl"></div><div class="sdt">Plan Document Analysis</div><div class="sdl"></div></div>
+
+    <!-- C1 -->
+    <div class="prompt-card" data-roles="am ae" data-wf="spd-sbc" data-cx="quick" data-kw="quick discrepancy spd sbc compare fast check">
+      <div class="card-header" onclick="TC(this)">
+        <div class="card-icon" style="background:rgba(90,158,114,.15)">📋</div>
+        <div class="card-meta">
+          <div class="card-title">SPD vs. SBC — Quick Comparison</div>
+          <div class="card-desc">Rapid discrepancy check between an SPD and SBC. Built for time-pressed Account Managers who need a fast answer before a client call.</div>
+          <div class="card-tags"><span class="tag t-am">Account Manager</span><span class="tag t-ae">Account Executive</span><span class="tag t-quick">Quick Use</span><span class="tag t-spd">SPD vs SBC</span></div>
+        </div>
+        <div class="expand-toggle">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tabs"><div class="card-tab active" onclick="ST(this,'u1')">Usage Guide</div><div class="card-tab" onclick="ST(this,'p1')">Prompt Text</div></div>
+        <div id="u1" class="tab-panel up active">
+          <div class="us"><div class="ut">At a Glance</div><div class="ug"><div class="ui"><div class="uil">Best For</div><div class="uiv">Pre-call document check; quick client audit</div></div><div class="ui"><div class="uil">Documents Needed</div><div class="uiv">1 SPD + 1 SBC (same plan)</div></div><div class="ui"><div class="uil">Output</div><div class="uiv">Discrepancy table + one-paragraph summary</div></div><div class="ui"><div class="uil">Time to Run</div><div class="uiv">2–4 minutes</div></div></div></div>
+          <div class="us"><div class="ut">How to Use</div><div class="sl"><div class="step"><div class="sn">1</div><span>Attach the SPD and SBC and fill in the bracketed fields before sending.</span></div><div class="step"><div class="sn">2</div><span>Review the ⚠️ rows — these are your action items for the carrier or client file.</span></div><div class="step"><div class="sn">3</div><span>Use the one-paragraph summary for call prep or client notes.</span></div></div></div>
+          <div class="us"><div class="ut">Pro Tip</div><div class="tip"><strong>Escalation rule:</strong> If 3+ discrepancies appear on cost-sharing items (deductible, OOP max, coinsurance), escalate to the carrier — those are legally required to match. Pair with the Carrier Clarification Email Drafter.</div></div>
+        </div>
+        <div id="p1" class="tab-panel pp">
+          <div class="ptb"><span class="ptl">PROMPT · SPD vs SBC · QUICK</span><button class="cb" onclick="CP(this,'pt1')">⎘ Copy Prompt</button></div>
+          <div class="ptw"><div class="pt" id="pt1">You are an Employee Benefits Analyst. Quickly compare an SPD and SBC to identify key discrepancies.
+
+<span class="hd">## Documents</span>
+- **SPD:** <span class="ph">[Document 1]</span>
+- **SBC:** <span class="ph">[Document 2]</span>
+- **Client:** <span class="ph">[Name]</span>
+- **Plan Year:** <span class="ph">[Year]</span>
+
+---
+<span class="hd">## STEP 1: Quick Document Check</span>
+Confirm both documents are readable. Flag OCR uncertainties with [verify]. Stop if critical issues found.
+
+| Document | Readable? | Format Issues? |
+|----------|-----------|----------------|
+| SPD | ✅ / ❌ | None / [describe] |
+| SBC | ✅ / ❌ | None / [describe] |
+
+---
+<span class="hd">## STEP 2: Core Comparison</span>
+
+### Plan Basics
+| Item | SPD | SBC | Match? |
+|------|-----|-----|--------|
+| Plan name | | | ✅/⚠️/❓ |
+| Plan type | | | |
+| Plan year | | | |
+
+### Cost Sharing - In-Network
+| Item | SPD | SBC | Match? |
+|------|-----|-----|--------|
+| Individual deductible | | | |
+| Family deductible | | | |
+| Individual OOP max | | | |
+| Family OOP max | | | |
+| Coinsurance | | | |
+
+### Cost Sharing - Out-of-Network
+| Item | SPD | SBC | Match? |
+|------|-----|-----|--------|
+| Individual deductible | | | |
+| Family deductible | | | |
+| Individual OOP max | | | |
+| Family OOP max | | | |
+| Coinsurance | | | |
+
+### Common Services
+| Service | SPD | SBC | Match? |
+|---------|-----|-----|--------|
+| PCP visit | | | |
+| Specialist visit | | | |
+| Preventive care | | | |
+| Urgent care | | | |
+| ER visit | | | |
+| Inpatient hospital | | | |
+| Outpatient surgery | | | |
+| Mental health - outpatient | | | |
+| Mental health - inpatient | | | |
+
+### Rx
+| Tier | SPD | SBC | Match? |
+|------|-----|-----|--------|
+| Generic | | | |
+| Preferred brand | | | |
+| Non-preferred | | | |
+| Specialty | | | |
+
+---
+<span class="hd">## STEP 3: Results Summary</span>
+
+### Discrepancies Found (⚠️ items only)
+| # | Item | SPD Says | SBC Says | Page Refs |
+|---|------|----------|----------|-----------|
+| 1 | | | | SPD p.__ / SBC p.__ |
+
+### Missing Information
+| Missing From | What's Missing |
+|--------------|----------------|
+| SPD | |
+| SBC | |
+
+---
+<span class="hd">## Quick Assessment</span>
+
+**Overall Match Quality:** ✅ Good / ⚠️ Review Needed / ❌ Significant Issues
+
+**Recommended Action:**
+- [ ] No action needed
+- [ ] Minor clarifications with carrier
+- [ ] Client discussion required
+- [ ] Escalate to carrier for correction
+
+**Notes for Client File:** [One paragraph summary]</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C2 -->
+    <div class="prompt-card" data-roles="am ae da" data-wf="spd-sbc" data-cx="standard" data-kw="spd sbc standard systematic full coverage analysis discrepancy">
+      <div class="card-header" onclick="TC(this)">
+        <div class="card-icon" style="background:rgba(173,149,81,.15)">📑</div>
+        <div class="card-meta">
+          <div class="card-title">SPD vs. SBC — Standard Analysis</div>
+          <div class="card-desc">Systematic, category-by-category comparison across all coverage areas. The go-to prompt for a thorough plan document review with source citations.</div>
+          <div class="card-tags"><span class="tag t-am">Account Manager</span><span class="tag t-ae">Account Executive</span><span class="tag t-da">Data Analyst</span><span class="tag t-std">Standard</span><span class="tag t-spd">SPD vs SBC</span></div>
+        </div>
+        <div class="expand-toggle">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tabs"><div class="card-tab active" onclick="ST(this,'u2')">Usage Guide</div><div class="card-tab" onclick="ST(this,'p2')">Prompt Text</div></div>
+        <div id="u2" class="tab-panel up active">
+          <div class="us"><div class="ut">At a Glance</div><div class="ug"><div class="ui"><div class="uil">Best For</div><div class="uiv">Annual renewal reviews; compliance audits; new client onboarding</div></div><div class="ui"><div class="uil">Documents Needed</div><div class="uiv">1 SPD + 1 SBC (same plan and plan year)</div></div><div class="ui"><div class="uil">Output</div><div class="uiv">Full comparison table + key discrepancies + page citations</div></div><div class="ui"><div class="uil">Time to Run</div><div class="uiv">5–10 minutes</div></div></div></div>
+          <div class="us"><div class="ut">How to Use</div><div class="sl"><div class="step"><div class="sn">1</div><span>Attach SPD and SBC and fill in the bracketed fields.</span></div><div class="step"><div class="sn">2</div><span>Review ⚠️ DISCREPANCY and ❓ MISSING rows — these drive your carrier follow-up.</span></div><div class="step"><div class="sn">3</div><span>Use source citations to locate specific pages when clarifying with carriers.</span></div></div></div>
+          <div class="us"><div class="ut">Pro Tip</div><div class="tip"><strong>Natural next step:</strong> Paste discrepancy output directly into the Carrier Clarification Email Drafter prompt to generate a ready-to-send carrier follow-up.</div></div>
+        </div>
+        <div id="p2" class="tab-panel pp">
+          <div class="ptb"><span class="ptl">PROMPT · SPD vs SBC · STANDARD</span><button class="cb" onclick="CP(this,'pt2')">⎘ Copy Prompt</button></div>
+          <div class="ptw"><div class="pt" id="pt2">You are an Employee Benefits Analyst assisting an Account Manager at an insurance brokerage. Compare a Summary Plan Description (SPD) and Summary of Benefits and Coverage (SBC) for the same health plan.
+
+<span class="hd">## Documents</span>
+- **SPD:** <span class="ph">[Document 1]</span>
+- **SBC:** <span class="ph">[Document 2]</span>
+- **Client:** <span class="ph">[Client Name]</span>
+- **Plan Year:** <span class="ph">[Year]</span>
+
+<span class="hd">## Instructions</span>
+Compare systematically. Status: ✅ MATCH | ⚠️ DISCREPANCY (explain) | ❓ MISSING
+
+| Coverage Category | SPD States | SBC States | Status | Notes/Source |
+|-------------------|------------|------------|--------|--------------|
+
+<span class="hd">## Categories to Compare</span>
+
+**1. Plan Basics** — Plan name/type, plan year, employer/plan sponsor
+
+**2. Eligibility** — Eligible members, waiting periods, dependent age limits
+
+**3. Cost Sharing - In-Network** — Individual/family deductible, OOP max, coinsurance
+
+**4. Cost Sharing - Out-of-Network** — Individual/family deductible, OOP max, coinsurance
+
+**5. Medical Services**
+- PCP, specialist, preventive care
+- Urgent care, ER, inpatient, outpatient surgery
+- Mental health (outpatient/inpatient), substance abuse
+
+**6. Prescription Drugs**
+- Tier structure (generic, preferred, non-preferred, specialty)
+- Copays/coinsurance, mail order, prior authorization
+
+**7. Other Services**
+- Lab/imaging, DME, rehab, home health, SNF, hospice
+
+**8. Exclusions & Limitations**
+- Notable exclusions, annual/lifetime limits
+
+<span class="hd">## After the Table</span>
+
+### Key Discrepancies Requiring Attention
+Most significant conflicts for the Account Manager to flag.
+
+### Missing Information
+Critical details present in one document but absent from the other.
+
+### Source Citations
+Specific page/section from both documents for each discrepancy.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C3 -->
+    <div class="prompt-card" data-roles="ae da" data-wf="spd-sbc" data-cx="advanced" data-kw="spd sbc advanced ocr scanned pdf word format eligibility maternity pediatric prescription audit deep">
+      <div class="card-header" onclick="TC(this)">
+        <div class="card-icon" style="background:rgba(200,126,58,.15)">🔬</div>
+        <div class="card-meta">
+          <div class="card-title">SPD vs. SBC — Full Multi-Format Analysis</div>
+          <div class="card-desc">14-section deep analysis handling scanned PDFs, Word docs, and complex tables. Full OCR flagging, eligibility, maternity, pediatric coverage, and a complete audit trail.</div>
+          <div class="card-tags"><span class="tag t-ae">Account Executive</span><span class="tag t-da">Data Analyst</span><span class="tag t-adv">Advanced</span><span class="tag t-spd">SPD vs SBC</span></div>
+        </div>
+        <div class="expand-toggle">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tabs"><div class="card-tab active" onclick="ST(this,'u3')">Usage Guide</div><div class="card-tab" onclick="ST(this,'p3')">Prompt Text</div></div>
+        <div id="u3" class="tab-panel up active">
+          <div class="us"><div class="ut">At a Glance</div><div class="ug"><div class="ui"><div class="uil">Best For</div><div class="uiv">Compliance audits; carrier disputes; scanned or complex documents</div></div><div class="ui"><div class="uil">Documents Needed</div><div class="uiv">1 SPD + 1 SBC — any format (PDF, Word, scanned)</div></div><div class="ui"><div class="uil">Output</div><div class="uiv">14-section analysis + tiered discrepancies + OCR flags + source index</div></div><div class="ui"><div class="uil">Time to Run</div><div class="uiv">10–20 minutes</div></div></div></div>
+          <div class="us"><div class="ut">How to Use</div><div class="sl"><div class="step"><div class="sn">1</div><span>Specify document format in the prompt — this activates the correct handling rules.</span></div><div class="step"><div class="sn">2</div><span>All 🔍 VERIFY flags require human review of the source document before acting.</span></div><div class="step"><div class="sn">3</div><span>Phase 4 Critical vs. Minor output pastes directly into client file notes.</span></div><div class="step"><div class="sn">4</div><span>Source Citation Index is your evidence trail for carrier escalations.</span></div></div></div>
+          <div class="us"><div class="ut">Pro Tip</div><div class="tip"><strong>Data Analyst use:</strong> After running this, ask Claude to export the discrepancy table as CSV for your year-over-year benefits tracking spreadsheet.</div></div>
+        </div>
+        <div id="p3" class="tab-panel pp">
+          <div class="ptb"><span class="ptl">PROMPT · SPD vs SBC · MULTI-FORMAT ADVANCED</span><button class="cb" onclick="CP(this,'pt3')">⎘ Copy Prompt</button></div>
+          <div class="ptw"><div class="pt" id="pt3">You are an Employee Benefits Analyst assisting an Account Manager at an insurance brokerage. Perform a comprehensive comparison of a Summary Plan Description (SPD) and Summary of Benefits and Coverage (SBC) for the same health plan.
+
+<span class="hd">## Documents</span>
+- **SPD:** <span class="ph">[Document 1 — specify: PDF / Word / Scanned]</span>
+- **SBC:** <span class="ph">[Document 2 — specify: PDF / Word / Scanned]</span>
+- **Client:** <span class="ph">[Client Name]</span>
+- **Plan Year:** <span class="ph">[Year]</span>
+
+---
+<span class="hd">## PHASE 1: Document Validation</span>
+
+| Check | SPD | SBC |
+|-------|-----|-----|
+| Readable? | ✅/❌ | ✅/❌ |
+| Tables render correctly? | ✅/⚠️/❌ | ✅/⚠️/❌ |
+| Document complete? | ✅/❌ | ✅/❌ |
+| Format | | |
+
+Stop and report if critical issues found.
+
+<span class="hd">## PHASE 2: Format Handling Rules</span>
+- Scanned PDFs: Flag amounts as [OCR - verify: $X,XXX]
+- Complex tables: Re-read row by row; describe structure if extraction fails
+- Word with track changes: Use final/accepted text only
+- Ambiguous language: Quote exactly as "[quote]" (Source: SPD p.XX) and flag ⚠️ AMBIGUOUS
+
+<span class="hd">## PHASE 3: Systematic Comparison</span>
+Status: ✅ MATCH | ⚠️ DISCREPANCY | ❓ MISSING | 🔍 VERIFY
+
+### 3.1 Plan Identification
+| Item | SPD | SBC | Status | Notes |
+|------|-----|-----|--------|-------|
+| Plan name | | | | |
+| Plan type | | | | |
+| Carrier | | | | |
+| Plan year dates | | | | |
+| Group/policy number | | | | |
+
+### 3.2 Eligibility & Enrollment
+| Item | SPD | SBC | Status | Notes |
+|------|-----|-----|--------|-------|
+| Employee eligibility | | | | |
+| Dependent eligibility | | | | |
+| Dependent age limit | | | | |
+| Waiting period | | | | |
+| Enrollment periods | | | | |
+
+### 3.3 Deductibles
+| Item | SPD | SBC | Status | Notes |
+|------|-----|-----|--------|-------|
+| Individual - In-network | | | | |
+| Family - In-network | | | | |
+| Individual - Out-of-network | | | | |
+| Family - Out-of-network | | | | |
+| Cross-accumulation | | | | |
+| Exempt services | | | | |
+
+### 3.4 Out-of-Pocket Maximums
+| Item | SPD | SBC | Status | Notes |
+|------|-----|-----|--------|-------|
+| Individual OOP - In-network | | | | |
+| Family OOP - In-network | | | | |
+| Individual OOP - OON | | | | |
+| Family OOP - OON | | | | |
+| What counts toward OOP? | | | | |
+
+### 3.5 Coinsurance
+[In-network and out-of-network coinsurance rates]
+
+### 3.6 Primary & Preventive Care
+[PCP, preventive, annual physical, immunizations, screenings]
+
+### 3.7 Specialist & Outpatient
+[Specialist, lab, X-ray, MRI/CT/PET, outpatient surgery (facility + physician)]
+
+### 3.8 Urgent & Emergency
+[Urgent care, ER, ambulance]
+
+### 3.9 Inpatient
+[Hospital facility + physician, SNF, inpatient rehab]
+
+### 3.10 Mental Health & Substance Abuse
+[Outpatient MH, inpatient MH, substance abuse outpatient/inpatient]
+
+### 3.11 Prescription Drugs
+| Item | SPD | SBC | Status | Notes |
+|------|-----|-----|--------|-------|
+| PBM | | | | |
+| Tier 1 generic | | | | |
+| Tier 2 preferred brand | | | | |
+| Tier 3 non-preferred | | | | |
+| Tier 4 specialty | | | | |
+| Mail order 90-day | | | | |
+| Prior auth / step therapy | | | | |
+
+### 3.12 Other Services
+[DME, PT/OT, chiropractic, home health, hospice]
+
+### 3.13 Maternity & Pediatric
+[Prenatal, delivery, well-child, pediatric dental/vision if embedded]
+
+### 3.14 Exclusions & Limitations
+[Notable exclusions, visit limits, dollar limits, preauthorization requirements]
+
+---
+<span class="hd">## PHASE 4: Summary Report</span>
+
+### A. Critical Discrepancies (Action Required)
+| # | Category | Issue | Recommendation |
+|---|----------|-------|----------------|
+
+### B. Minor Discrepancies (Informational)
+| # | Category | Issue | Notes |
+|---|----------|-------|-------|
+
+### C. Human Verification Required
+| # | Document | Location | Issue |
+|---|----------|----------|-------|
+
+### D. Missing Information
+| Missing From | Category | What's Missing |
+|--------------|----------|----------------|
+
+### E. Source Citation Index
+| Discrepancy # | SPD Source | SBC Source |
+|---------------|------------|------------|</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C4 -->
+    <div class="prompt-card" data-roles="am ae" data-wf="sbc-sbc" data-cx="standard" data-kw="sbc compare multiple plans options renewal shopping side by side carrier">
+      <div class="card-header" onclick="TC(this)">
+        <div class="card-icon" style="background:rgba(184,122,106,.15)">⚖️</div>
+        <div class="card-meta">
+          <div class="card-title">SBC vs. SBC — Multi-Plan Comparison</div>
+          <div class="card-desc">Compare two or more SBCs side by side. Ideal for open enrollment shopping or presenting plan options to a client evaluating multiple carriers.</div>
+          <div class="card-tags"><span class="tag t-am">Account Manager</span><span class="tag t-ae">Account Executive</span><span class="tag t-std">Standard</span><span class="tag t-sbc">SBC vs SBC</span></div>
+        </div>
+        <div class="expand-toggle">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tabs"><div class="card-tab active" onclick="ST(this,'u4')">Usage Guide</div><div class="card-tab" onclick="ST(this,'p4')">Prompt Text</div></div>
+        <div id="u4" class="tab-panel up active">
+          <div class="us"><div class="ut">At a Glance</div><div class="ug"><div class="ui"><div class="uil">Best For</div><div class="uiv">Open enrollment plan shopping; renewal carrier comparisons</div></div><div class="ui"><div class="uil">Documents Needed</div><div class="uiv">2–4 SBCs from different plan options</div></div><div class="ui"><div class="uil">Output</div><div class="uiv">Side-by-side table + plan strengths/weaknesses + missing info</div></div><div class="ui"><div class="uil">Time to Run</div><div class="uiv">5–8 minutes</div></div></div></div>
+          <div class="us"><div class="ut">How to Use</div><div class="sl"><div class="step"><div class="sn">1</div><span>Label SBCs specifically — "SBC 1: Anthem PPO 2500" not just "Document 1."</span></div><div class="step"><div class="sn">2</div><span>Table expands horizontally for 4+ plans automatically.</span></div><div class="step"><div class="sn">3</div><span>"Key Differences" section is your executive summary for the client meeting.</span></div></div></div>
+          <div class="us"><div class="ut">Pro Tip</div><div class="tip"><strong>Go deeper:</strong> After comparing, ask Claude "For a 200-person employer with a mixed workforce, which plan minimizes total cost for a family managing a chronic condition?" Instant scenario framing.</div></div>
+        </div>
+        <div id="p4" class="tab-panel pp">
+          <div class="ptb"><span class="ptl">PROMPT · SBC vs SBC · STANDARD</span><button class="cb" onclick="CP(this,'pt4')">⎘ Copy Prompt</button></div>
+          <div class="ptw"><div class="pt" id="pt4">You are an Employee Benefits Analyst supporting an Account Manager at an insurance brokerage. Compare multiple SBC documents for a client evaluating health plan options.
+
+<span class="hd">## Documents</span>
+- **SBC 1:** <span class="ph">[Document 1 — e.g., Anthem PPO 2500]</span>
+- **SBC 2:** <span class="ph">[Document 2 — e.g., Medical Mutual HDHP]</span>
+- **SBC 3:** <span class="ph">[Document 3 — optional, continue as needed]</span>
+
+<span class="hd">## Output Format</span>
+| Coverage Category | SBC 1 | SBC 2 | SBC 3 | Status | Notes |
+|------------------|-------|-------|-------|--------|-------|
+
+Status: ✅ MATCH | 🔀 VARIES (explain) | ❓ MISSING. Expand columns for 4+ plans.
+
+<span class="hd">## Categories to Compare</span>
+
+**1. Plan Basics** — Plan name/type, effective dates, carrier/network
+
+**2. Eligibility** — Member types, waiting periods, dependent age limits
+
+**3. In-Network Cost Sharing** — Individual/family deductible, OOP max, coinsurance
+
+**4. Out-of-Network Cost Sharing** — Deductibles, OOP max, coinsurance
+
+**5. Key Medical Services**
+PCP, specialist, preventive, urgent care, ER, inpatient, outpatient surgery, mental health (outpatient/inpatient), substance abuse
+
+**6. Prescription Drug Coverage**
+Tier structure and copays, mail order, specialty drugs, prior authorization
+
+**7. Additional Services**
+Lab/imaging, DME, PT/OT/ST, home health, SNF, hospice
+
+**8. Exclusions & Limitations**
+Notable exclusions, annual/lifetime limits, preauthorization requirements
+
+<span class="hd">## After the Table</span>
+
+### Key Differences Between Plans
+Most important variations for the Account Manager to highlight for the insured.
+
+### Strengths & Weaknesses per Plan
+Brief pros/cons for each SBC.
+
+### Missing or Ambiguous Information
+Coverage areas unclear or absent in one or more SBCs.
+
+### Source Citations
+Page/section references for all differences.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C5 -->
+    <div class="prompt-card" data-roles="ae am" data-wf="sbc-sbc" data-cx="advanced" data-kw="fedeli group recommendation client ready sbc branded analyst risk finalist steerage">
+      <div class="card-header" onclick="TC(this)">
+        <div class="card-icon" style="background:rgba(173,149,81,.2)">🏆</div>
+        <div class="card-meta">
+          <div class="card-title">SBC vs. SBC — Fedeli Group Client Recommendation</div>
+          <div class="card-desc">Full Fedeli-branded analysis producing a client-ready plan recommendation with risk management framing, plan strengths/weaknesses, and analyst sign-off language.</div>
+          <div class="card-tags"><span class="tag t-ae">Account Executive</span><span class="tag t-am">Account Manager</span><span class="tag t-adv">Advanced</span><span class="tag t-fedeli">Fedeli Branded</span><span class="tag t-sbc">SBC vs SBC</span></div>
+        </div>
+        <div class="expand-toggle">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tabs"><div class="card-tab active" onclick="ST(this,'u5')">Usage Guide</div><div class="card-tab" onclick="ST(this,'p5')">Prompt Text</div></div>
+        <div id="u5" class="tab-panel up active">
+          <div class="us"><div class="ut">At a Glance</div><div class="ug"><div class="ui"><div class="uil">Best For</div><div class="uiv">Client-facing plan recommendation; finalist decisions; steerage conversations</div></div><div class="ui"><div class="uil">Documents Needed</div><div class="uiv">2–3 finalist SBCs</div></div><div class="ui"><div class="uil">Output</div><div class="uiv">Full comparison + Fedeli rec + risk framing + pre-bind checklist</div></div><div class="ui"><div class="uil">Time to Run</div><div class="uiv">8–12 minutes</div></div></div></div>
+          <div class="us"><div class="ut">How to Use</div><div class="sl"><div class="step"><div class="sn">1</div><span>Use for finalist plans only — when steering the client toward a decision.</span></div><div class="step"><div class="sn">2</div><span>Section C (Analyst Recommendation) is client-ready — use verbatim or lightly edit.</span></div><div class="step"><div class="sn">3</div><span>Follow-up actions in Section C are your pre-bind checklist.</span></div></div></div>
+          <div class="us"><div class="ut">Pro Tip</div><div class="tip"><strong>Instant pitch material:</strong> After running this, ask Claude "Convert Section C into a two-slide executive summary in plain language for a CFO audience."</div></div>
+        </div>
+        <div id="p5" class="tab-panel pp">
+          <div class="ptb"><span class="ptl">PROMPT · SBC vs SBC · FEDELI BRANDED</span><button class="cb" onclick="CP(this,'pt5')">⎘ Copy Prompt</button></div>
+          <div class="ptw"><div class="pt" id="pt5">You are an Employee Benefits Analyst for The Fedeli Group, supporting an Account Manager in reviewing multiple health plan options for a client. Produce a clear, client-ready recommendation.
+
+<span class="hd">## Documents</span>
+- **SBC 1:** <span class="ph">[Document 1]</span>
+- **SBC 2:** <span class="ph">[Document 2]</span>
+- **SBC 3:** <span class="ph">[Document 3 — optional]</span>
+- **Client:** <span class="ph">[Client Name]</span>
+- **Group Size:** <span class="ph">[# of employees]</span>
+
+<span class="hd">## Comparison Table</span>
+
+| Coverage Category | SBC 1 | SBC 2 | SBC 3 | Status | Notes |
+|-------------------|-------|-------|-------|--------|-------|
+
+Status: ✅ MATCH | 🔀 VARIES | ❓ MISSING
+
+Compare: Plan basics, eligibility, in/out-of-network cost sharing, all medical services (PCP/specialist/preventive/urgent/ER/inpatient/outpatient/mental health), Rx tiers/specialty/mail order, lab/DME/therapy/hospice, exclusions/preauth.
+
+---
+<span class="hd">## Fedeli Group Output</span>
+
+**A. Key Differences That Affect the Insured**
+Explain which differences are:
+- Financially meaningful (quantify where possible)
+- Likely to affect utilization patterns
+- Important from a risk-management perspective
+
+**B. Plan Strengths & Weaknesses**
+For each SBC:
+- **Strengths:** lower OOP risk, richer Rx, stronger MH coverage, etc.
+- **Weaknesses:** higher deductible, limited OON, specialty drug exposure, etc.
+
+**C. Analyst Recommendation (Fedeli-Ready)**
+- Which plan is most favorable and why
+- Estimated total cost exposure for the insured
+- Concerns to raise with carrier or client
+- Follow-up actions before binding (network check, Rx formulary, open items)
+
+**D. Missing or Ambiguous Information**
+Items to obtain before recommending.
+
+**E. Source Citations**
+Page/section references for all discrepancies and material differences.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ RENEWAL ═══════════════════════════════════════════ -->
+    <div class="sd" data-sd><div class="sdl"></div><div class="sdt">Renewal & Year-Over-Year Analysis</div><div class="sdl"></div></div>
+
+    <!-- C6 -->
+    <div class="prompt-card" data-roles="am ae da" data-wf="renewal" data-cx="standard" data-kw="renewal year over year prior current plan change worse better talking points negotiate">
+      <div class="card-header" onclick="TC(this)">
+        <div class="card-icon" style="background:rgba(74,158,158,.15)">📅</div>
+        <div class="card-meta">
+          <div class="card-title">Year-Over-Year Renewal Analysis</div>
+          <div class="card-desc">Compares last year's SBC to the renewal SBC for the same plan. Surfaces what changed, what got worse for members, and arms AMs with ready-to-use client talking points.</div>
+          <div class="card-tags"><span class="tag t-am">Account Manager</span><span class="tag t-ae">Account Executive</span><span class="tag t-da">Data Analyst</span><span class="tag t-std">Standard</span><span class="tag t-renewal">Renewal</span></div>
+        </div>
+        <div class="expand-toggle">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tabs"><div class="card-tab active" onclick="ST(this,'u6')">Usage Guide</div><div class="card-tab" onclick="ST(this,'p6')">Prompt Text</div></div>
+        <div id="u6" class="tab-panel up active">
+          <div class="us"><div class="ut">At a Glance</div><div class="ug"><div class="ui"><div class="uil">Best For</div><div class="uiv">Annual renewal review; communicating plan changes to clients before open enrollment</div></div><div class="ui"><div class="uil">Documents Needed</div><div class="uiv">Prior year SBC + renewal SBC (same plan, same carrier)</div></div><div class="ui"><div class="uil">Output</div><div class="uiv">Change log + member impact + AM talking points + renewal recommendation</div></div><div class="ui"><div class="uil">Time to Run</div><div class="uiv">5–8 minutes</div></div></div></div>
+          <div class="us"><div class="ut">How to Use</div><div class="sl"><div class="step"><div class="sn">1</div><span>Attach prior year SBC as Doc 1 and renewal SBC as Doc 2. Be explicit about year labels.</span></div><div class="step"><div class="sn">2</div><span>The "Member Impact" section tells you what to lead with — lead with the bad news first.</span></div><div class="step"><div class="sn">3</div><span>Use the Talking Points section verbatim in your client prep notes or email.</span></div><div class="step"><div class="sn">4</div><span>If changes are significant, pair with the Employee Cost Scenario Modeler to quantify impact.</span></div></div></div>
+          <div class="us"><div class="ut">Pro Tip</div><div class="tip"><strong>Pair with Employee Comms:</strong> Run the Plain-Language Employee Benefits Summary on the new SBC immediately after — your change communication is ready at the same time as your client briefing.</div></div>
+        </div>
+        <div id="p6" class="tab-panel pp">
+          <div class="ptb"><span class="ptl">PROMPT · YEAR-OVER-YEAR RENEWAL ANALYSIS</span><button class="cb" onclick="CP(this,'pt6')">⎘ Copy Prompt</button></div>
+          <div class="ptw"><div class="pt" id="pt6">You are an Employee Benefits Analyst at The Fedeli Group. Compare a prior year SBC against a current renewal SBC for the same health plan to identify what has changed and how those changes affect enrolled members and the employer.
+
+<span class="hd">## Documents</span>
+- **Prior Year SBC:** <span class="ph">[Document 1 — Plan Year: YYYY]</span>
+- **Renewal SBC:** <span class="ph">[Document 2 — Plan Year: YYYY]</span>
+- **Client/Group:** <span class="ph">[Client Name]</span>
+- **Carrier/Plan:** <span class="ph">[Carrier — Plan Name]</span>
+
+<span class="cm">Note: If the plan name, carrier, or group number differs between documents, flag this immediately before proceeding.</span>
+
+---
+<span class="hd">## STEP 1: Comprehensive Change Log</span>
+
+| Coverage Item | Prior Year | Renewal Year | Direction | Member Impact |
+|---------------|-----------|--------------|-----------|---------------|
+| Individual deductible (INN) | | | ⬆️/⬇️/➡️ | |
+| Family deductible (INN) | | | | |
+| Individual OOP max (INN) | | | | |
+| Family OOP max (INN) | | | | |
+| Coinsurance (INN) | | | | |
+| Individual deductible (OON) | | | | |
+| Family deductible (OON) | | | | |
+| Individual OOP max (OON) | | | | |
+| PCP copay/coinsurance | | | | |
+| Specialist copay/coinsurance | | | | |
+| Urgent care | | | | |
+| ER copay/coinsurance | | | | |
+| Inpatient hospital | | | | |
+| Outpatient surgery | | | | |
+| Mental health - outpatient | | | | |
+| Mental health - inpatient | | | | |
+| Generic Rx | | | | |
+| Preferred brand Rx | | | | |
+| Non-preferred Rx | | | | |
+| Specialty Rx | | | | |
+| Mail order | | | | |
+| New exclusions/limitations | | | | |
+| Prior auth changes | | | | |
+
+Direction: ⬆️ Less favorable for member | ⬇️ More favorable | ➡️ No change
+
+---
+<span class="hd">## STEP 2: Member Impact Summary</span>
+
+### Changes That Hurt Members (⬆️)
+For each unfavorable change:
+- What changed and by how much
+- Which member population is most affected
+- Estimated additional annual cost exposure if quantifiable
+
+### Changes That Help Members (⬇️)
+For each favorable change:
+- What improved and by how much
+- Which population benefits most
+
+### Net Assessment
+2–3 sentences: Is this renewal net favorable, neutral, or unfavorable for the enrolled population and why?
+
+---
+<span class="hd">## STEP 3: Talking Points for Account Manager</span>
+
+Provide 4–6 concise bullets the AM can use verbatim when presenting to the client. Plain language — no jargon. Lead with financial impact.
+
+Format each as:
+"Your [item] is [increasing/decreasing] from $X to $X — for [member type], that's [impact in plain English]."
+
+---
+<span class="hd">## STEP 4: Renewal Recommendation</span>
+
+**Verdict:** Accept As-Is / Negotiate Specific Items / Seek Alternative Quotes
+
+**Rationale:** [2–3 sentences]
+
+**If negotiating, prioritize these items:**
+1. [Largest member impact]
+2. [Most likely carrier will adjust]
+3. [Affects highest-utilization population]
+
+**Open questions before deciding:**
+- [Ambiguous language in renewal SBC]
+- [Missing information to obtain]</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CLIENT & EMPLOYEE COMMUNICATIONS ══════════════════ -->
+    <div class="sd" data-sd><div class="sdl"></div><div class="sdt">Client &amp; Employee Communications</div><div class="sdl"></div></div>
+
+    <!-- C7 -->
+    <div class="prompt-card" data-roles="am ae" data-wf="comms" data-cx="standard" data-kw="employee communication plain language open enrollment summary benefits guide readable non-technical">
+      <div class="card-header" onclick="TC(this)">
+        <div class="card-icon" style="background:rgba(90,158,114,.15)">📢</div>
+        <div class="card-meta">
+          <div class="card-title">Plain-Language Employee Benefits Summary</div>
+          <div class="card-desc">Transforms an SBC into clear, jargon-free open enrollment communication. Includes real-world cost scenarios for different employee types — from warehouse to C-suite.</div>
+          <div class="card-tags"><span class="tag t-am">Account Manager</span><span class="tag t-ae">Account Executive</span><span class="tag t-std">Standard</span><span class="tag t-comms">Employee Comms</span></div>
+        </div>
+        <div class="expand-toggle">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tabs"><div class="card-tab active" onclick="ST(this,'u7')">Usage Guide</div><div class="card-tab" onclick="ST(this,'p7')">Prompt Text</div></div>
+        <div id="u7" class="tab-panel up active">
+          <div class="us"><div class="ut">At a Glance</div><div class="ug"><div class="ui"><div class="uil">Best For</div><div class="uiv">Open enrollment packets; benefits portals; new hire onboarding materials</div></div><div class="ui"><div class="uil">Documents Needed</div><div class="uiv">1 SBC (current plan year)</div></div><div class="ui"><div class="uil">Output</div><div class="uiv">Plain-language summary with cost scenarios tiered by employee type</div></div><div class="ui"><div class="uil">Time to Run</div><div class="uiv">4–6 minutes</div></div></div></div>
+          <div class="us"><div class="ut">How to Use</div><div class="sl"><div class="step"><div class="sn">1</div><span>Attach the current year SBC and specify the workforce profile (manufacturing, office, mixed).</span></div><div class="step"><div class="sn">2</div><span>The output is structured as a client-ready handout — review for accuracy then send or format for portal.</span></div><div class="step"><div class="sn">3</div><span>The "What This Means for You" scenarios are most memorable — employees remember examples, not tables.</span></div><div class="step"><div class="sn">4</div><span>Ask Claude to adjust: "Rewrite at a 6th grade reading level" or "Add a Spanish translation."</span></div></div></div>
+          <div class="us"><div class="ut">Pro Tip</div><div class="tip"><strong>Multi-plan version:</strong> Run this on each SBC separately, then ask Claude to combine them into a "Which plan is right for you?" employee decision guide. Full open enrollment content in under 10 minutes.</div></div>
+        </div>
+        <div id="p7" class="tab-panel pp">
+          <div class="ptb"><span class="ptl">PROMPT · PLAIN-LANGUAGE EMPLOYEE SUMMARY</span><button class="cb" onclick="CP(this,'pt7')">⎘ Copy Prompt</button></div>
+          <div class="ptw"><div class="pt" id="pt7">You are an Employee Benefits Communications Specialist at The Fedeli Group. Transform the attached SBC into a clear, plain-language benefits summary that any employee can understand and act on — regardless of their familiarity with insurance terminology.
+
+<span class="hd">## Document</span>
+- **SBC:** <span class="ph">[Attach SBC]</span>
+- **Employer:** <span class="ph">[Employer Name]</span>
+- **Plan Name:** <span class="ph">[Plan Name]</span>
+- **Plan Year:** <span class="ph">[Year]</span>
+- **Workforce Profile:** <span class="ph">[e.g., manufacturing, office, retail, mixed — shapes the examples used]</span>
+- **Enrollment Window:** <span class="ph">[Dates]</span>
+
+---
+<span class="hd">## SECTION 1: Your Plan at a Glance</span>
+
+Write a 3–4 sentence plain-language overview. Avoid "deductible" in the first sentence. Lead with what the employee actually experiences: "This is a PPO plan, which means you can see almost any doctor without a referral."
+
+---
+<span class="hd">## SECTION 2: What You Pay — The Key Numbers</span>
+
+| What It Is | In Plain English | Amount |
+|-----------|-----------------|--------|
+| Deductible (individual) | The amount you pay before insurance kicks in | $X |
+| Deductible (family) | Same for your whole family combined | $X |
+| Out-of-Pocket Max (individual) | The most you'll EVER pay in one year | $X |
+| Out-of-Pocket Max (family) | Same protection for your whole family | $X |
+| Coinsurance | After your deductible, you pay this % | X% |
+
+Below the table, add 1–2 sentences explaining how the deductible and OOP max work together using a simple analogy. Example: "Think of the deductible as the starting line and the out-of-pocket max as the finish line — once you cross it, the plan covers everything for the rest of the year."
+
+---
+<span class="hd">## SECTION 3: What You Pay for Common Services</span>
+
+| Service | What You Pay | Notes |
+|---------|-------------|-------|
+| Annual physical / wellness visit | | Preventive care is usually $0 |
+| Primary care doctor visit | | |
+| Specialist visit | | |
+| Urgent care | | |
+| Emergency room | | |
+| Generic prescription (monthly) | | |
+| Brand-name prescription | | |
+| Mental health / therapy visit | | |
+
+Use plain language. If something is "after deductible," say: "X% after you've met your deductible."
+
+---
+<span class="hd">## SECTION 4: What This Means for You — Real Scenarios</span>
+
+Create 3 realistic scenarios based on the workforce profile provided. Show what an employee actually pays.
+
+**Scenario 1: Healthy, rarely uses insurance**
+[Persona name + 2-sentence description + itemized annual cost]
+
+**Scenario 2: Family with routine care needs**
+[Persona name + 2-sentence description + itemized annual cost]
+
+**Scenario 3: Unexpected event (ER visit or minor surgery)**
+[Persona name + 2-sentence description + itemized annual cost]
+
+---
+<span class="hd">## SECTION 5: Your Prescriptions — Quick Guide</span>
+
+3–5 plain-language bullets covering:
+- How to find out if your drug is covered
+- Why generic saves money (and when brand is unavoidable)
+- Mail-order option and when it's worth it
+- What "prior authorization" means if it applies
+
+---
+<span class="hd">## SECTION 6: Important Reminders</span>
+
+4–5 bullets covering:
+- How to find an in-network provider
+- Urgent care vs. ER — when to use each
+- Enrollment deadline
+- Who to contact with questions: <span class="ph">[Fedeli Group contact name and number]</span>
+
+---
+<span class="cm">Formatting: Conversational tone throughout. No unexplained jargon. When an insurance term must appear, define it in the same sentence. Target 7th–8th grade reading level unless specified otherwise. Avoid passive voice.</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ FINANCIAL & COST ANALYSIS ════════════════════════ -->
+    <div class="sd" data-sd><div class="sdl"></div><div class="sdt">Financial &amp; Cost Analysis</div><div class="sdl"></div></div>
+
+    <!-- C8 -->
+    <div class="prompt-card" data-roles="ae da" data-wf="cost" data-cx="standard" data-kw="cost scenario model out of pocket annual employee family chronic condition utilization financial exposure hdhp ppo">
+      <div class="card-header" onclick="TC(this)">
+        <div class="card-icon" style="background:rgba(200,126,58,.15)">💰</div>
+        <div class="card-meta">
+          <div class="card-title">Employee Cost Scenario Modeler</div>
+          <div class="card-desc">Calculates real-world annual out-of-pocket costs across employee personas — healthy single, high-utilizer family, chronic condition patient. Turns plan design into financial outcomes.</div>
+          <div class="card-tags"><span class="tag t-ae">Account Executive</span><span class="tag t-da">Data Analyst</span><span class="tag t-std">Standard</span><span class="tag t-cost">Cost Modeling</span></div>
+        </div>
+        <div class="expand-toggle">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tabs"><div class="card-tab active" onclick="ST(this,'u8')">Usage Guide</div><div class="card-tab" onclick="ST(this,'p8')">Prompt Text</div></div>
+        <div id="u8" class="tab-panel up active">
+          <div class="us"><div class="ut">At a Glance</div><div class="ug"><div class="ui"><div class="uil">Best For</div><div class="uiv">Plan selection decisions; HDHP vs PPO comparisons; client financial presentations</div></div><div class="ui"><div class="uil">Documents Needed</div><div class="uiv">1–3 SBCs (can model multiple plans side by side)</div></div><div class="ui"><div class="uil">Output</div><div class="uiv">Per-scenario annual cost table + plan comparison + break-even analysis</div></div><div class="ui"><div class="uil">Time to Run</div><div class="uiv">6–10 minutes</div></div></div></div>
+          <div class="us"><div class="ut">How to Use</div><div class="sl"><div class="step"><div class="sn">1</div><span>Attach 1–3 SBCs. Multiple plans let Claude compare total annual cost for each persona.</span></div><div class="step"><div class="sn">2</div><span>Customize personas to your client's workforce — manufacturing utilization differs from tech.</span></div><div class="step"><div class="sn">3</div><span>Break-even analysis is gold for HDHP conversations — quantifies when the lower premium stops paying off.</span></div><div class="step"><div class="sn">4</div><span>Flag all assumptions clearly when presenting to clients — these are estimates based on plan documents.</span></div></div></div>
+          <div class="us"><div class="ut">Pro Tip</div><div class="tip"><strong>HSA angle:</strong> After the analysis, add: "At what HSA contribution level does the HDHP become cheaper than the PPO for each persona, assuming the employer contributes $X?" Turns this into a true financial planning conversation.</div></div>
+        </div>
+        <div id="p8" class="tab-panel pp">
+          <div class="ptb"><span class="ptl">PROMPT · EMPLOYEE COST SCENARIO MODELER</span><button class="cb" onclick="CP(this,'pt8')">⎘ Copy Prompt</button></div>
+          <div class="ptw"><div class="pt" id="pt8">You are an Employee Benefits Analyst at The Fedeli Group. Using the attached SBC(s), model realistic annual out-of-pocket costs for different employee personas. Translate plan design into actual financial outcomes that employers and employees can understand and act on.
+
+<span class="hd">## Documents</span>
+- **SBC 1:** <span class="ph">[Document 1 — Plan Name]</span>
+- **SBC 2:** <span class="ph">[Document 2 — Plan Name, if comparing]</span>
+- **Client:** <span class="ph">[Client Name]</span>
+- **Plan Year:** <span class="ph">[Year]</span>
+- **Employee Premium Contribution:** <span class="ph">[Single: $X/mo | Family: $X/mo, or "unknown"]</span>
+- **Employer HSA Contribution (if HDHP):** <span class="ph">[$ amount, or N/A]</span>
+
+---
+<span class="hd">## STEP 1: Extract Key Cost-Sharing Parameters</span>
+
+| Parameter | SBC 1 | SBC 2 |
+|-----------|-------|-------|
+| Individual deductible (INN) | | |
+| Family deductible (INN) | | |
+| Individual OOP max (INN) | | |
+| Family OOP max (INN) | | |
+| Coinsurance after deductible | | |
+| PCP copay (or % after ded.) | | |
+| Specialist copay | | |
+| Urgent care copay | | |
+| ER copay | | |
+| Generic Rx | | |
+| Preferred brand Rx | | |
+| Specialty Rx | | |
+
+---
+<span class="hd">## STEP 2: Model These Employee Personas</span>
+For each persona, calculate estimated annual out-of-pocket costs (medical + Rx). Show your math.
+
+**Persona A — Healthy Single Employee**
+- 1 wellness visit (preventive, $0)
+- 2 PCP visits
+- 1 generic Rx monthly
+- No specialist/hospital visits
+
+**Persona B — Young Family (2 adults, 2 children)**
+- 4 well-child + 2 adult wellness visits ($0)
+- 6 PCP visits across family
+- 2 specialist visits, 1 urgent care
+- 2 generic Rx monthly
+
+**Persona C — Employee with Chronic Condition**
+- 4 specialist visits (e.g., endocrinologist)
+- 1 generic + 1 preferred brand Rx monthly
+- 2 lab panels annually
+- 1 wellness visit
+
+**Persona D — Major Medical Event** (add if comparing HDHP vs PPO)
+- ER visit + 2-night inpatient admission
+- 1 outpatient surgery follow-up
+- 4 PT visits
+
+---
+<span class="hd">## STEP 3: Cost Comparison Table</span>
+
+| Persona | Utilization | SBC 1 OOP | SBC 2 OOP | Lower Cost |
+|---------|-------------|-----------|-----------|------------|
+| A — Healthy Single | Low | $X | $X | |
+| B — Young Family | Moderate | $X | $X | |
+| C — Chronic Condition | High | $X | $X | |
+| D — Major Event | Catastrophic | $X | $X | |
+
+Include premium contributions if provided (total annual cost = OOP + premiums).
+
+---
+<span class="hd">## STEP 4: Break-Even Analysis (if 2+ plans)</span>
+
+- At what utilization level does the lower-premium plan become more expensive?
+- For Persona A (low utilizer): which plan saves more and by how much?
+- For Persona C (high utilizer): which plan is financially superior?
+- If HDHP with HSA: at what HSA balance does the HDHP become competitive?
+
+---
+<span class="hd">## STEP 5: Talking Points for Client Presentation</span>
+3–5 plain-language bullets for a CFO or HR director. Flag all assumptions clearly.
+
+---
+<span class="cm">Important: These are estimates based on plan design only. Actual costs depend on provider contracts, specific services rendered, and applicable law. Always disclose this caveat when presenting to clients.</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CARRIER OPERATIONS & CLAIMS ═══════════════════════ -->
+    <div class="sd" data-sd><div class="sdl"></div><div class="sdt">Carrier Operations &amp; Claims Support</div><div class="sdl"></div></div>
+
+    <!-- C9 -->
+    <div class="prompt-card" data-roles="am ae" data-wf="carrier" data-cx="quick" data-kw="carrier email discrepancy clarification letter professional follow up correction request erisa">
+      <div class="card-header" onclick="TC(this)">
+        <div class="card-icon" style="background:rgba(184,122,106,.15)">✉️</div>
+        <div class="card-meta">
+          <div class="card-title">Carrier Clarification Email Drafter</div>
+          <div class="card-desc">Turns a list of plan document discrepancies into a professional, structured carrier email — ready to send immediately after your SPD/SBC analysis identifies issues.</div>
+          <div class="card-tags"><span class="tag t-am">Account Manager</span><span class="tag t-ae">Account Executive</span><span class="tag t-quick">Quick Use</span><span class="tag t-carrier">Carrier Ops</span></div>
+        </div>
+        <div class="expand-toggle">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tabs"><div class="card-tab active" onclick="ST(this,'u9')">Usage Guide</div><div class="card-tab" onclick="ST(this,'p9')">Prompt Text</div></div>
+        <div id="u9" class="tab-panel up active">
+          <div class="us"><div class="ut">At a Glance</div><div class="ug"><div class="ui"><div class="uil">Best For</div><div class="uiv">Post-analysis carrier follow-up; document corrections; pre-OE carrier communications</div></div><div class="ui"><div class="uil">Documents Needed</div><div class="uiv">Discrepancy list (paste from SPD/SBC analysis output)</div></div><div class="ui"><div class="uil">Output</div><div class="uiv">Complete carrier email with numbered issues, response deadline, and audit language</div></div><div class="ui"><div class="uil">Time to Run</div><div class="uiv">2–3 minutes</div></div></div></div>
+          <div class="us"><div class="ut">How to Use</div><div class="sl"><div class="step"><div class="sn">1</div><span>Run any SPD/SBC analysis first, then paste the discrepancy table directly into this prompt.</span></div><div class="step"><div class="sn">2</div><span>Fill in carrier contact, urgency level, and preferred resolution deadline.</span></div><div class="step"><div class="sn">3</div><span>Review the draft — you own the relationship, adjust tone if needed.</span></div><div class="step"><div class="sn">4</div><span>The numbered format makes tracking easy: "Carrier confirmed #1 and #3, item #2 still open."</span></div></div></div>
+          <div class="us"><div class="ut">Pro Tip</div><div class="tip"><strong>Move carriers faster:</strong> For cost-sharing discrepancies (deductible, OOP max, coinsurance), mention ACA SBC accuracy requirements in your instructions — the email will include compliance framing that carriers take more seriously.</div></div>
+        </div>
+        <div id="p9" class="tab-panel pp">
+          <div class="ptb"><span class="ptl">PROMPT · CARRIER CLARIFICATION EMAIL</span><button class="cb" onclick="CP(this,'pt9')">⎘ Copy Prompt</button></div>
+          <div class="ptw"><div class="pt" id="pt9">You are an Employee Benefits Account Manager at The Fedeli Group. Draft a professional email to a carrier requesting clarification or correction of discrepancies identified in a plan document review.
+
+<span class="hd">## Context</span>
+- **Carrier:** <span class="ph">[Carrier Name]</span>
+- **Carrier Contact:** <span class="ph">[Name, Title — if known]</span>
+- **Client/Group:** <span class="ph">[Client Name]</span>
+- **Group Number:** <span class="ph">[Policy/Group Number]</span>
+- **Plan Name:** <span class="ph">[Plan Name]</span>
+- **Plan Year:** <span class="ph">[Year]</span>
+- **Urgency:** <span class="ph">[Standard (2-week response) / Urgent (OE in X days) / Pre-bind (immediate)]</span>
+- **My Name/Title:** <span class="ph">[Your Name, Account Manager/Executive, The Fedeli Group]</span>
+
+<span class="hd">## Discrepancies to Address</span>
+
+<span class="ph">[Paste discrepancy table from SPD/SBC analysis here, or describe issues:
+Example: "The SBC shows a $2,000 individual deductible but the SPD states $1,500. SBC is dated March 2024, SPD is dated January 2024."]</span>
+
+<span class="hd">## Email Requirements</span>
+
+Draft a complete professional email that:
+
+1. **Opens** with brief, professional context (reviewing documents for client, found items needing clarification — no alarm language)
+
+2. **Lists each issue** in numbered format:
+   - Issue # and category (e.g., "Issue 1 — Individual Deductible")
+   - What Document A states (with page/section reference)
+   - What Document B states (with page/section reference)
+   - Specific question or requested action
+
+3. **States a clear response deadline** based on urgency level
+
+4. **Closes** professionally — collaborative tone, Fedeli as partner not adversary
+
+5. **If any cost-sharing discrepancy exists**, include one sentence: "We want to ensure the SBC accurately reflects plan terms as required under ACA Section 2715." Do not be accusatory.
+
+6. **Format:** Business email with subject line, greeting, numbered body, and closing. Professional but not stiff.
+
+<span class="hd">## Tone</span>
+Collaborative, not confrontational. Specific and factual. Assumes good-faith error. Offer to discuss by phone if helpful. Ready to copy and send after minor personalization.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C10 -->
+    <div class="prompt-card" data-roles="am ae" data-wf="claims" data-cx="standard" data-kw="claim denial appeal letter erisa internal external review medical necessity prior authorization urgent care hospital">
+      <div class="card-header" onclick="TC(this)">
+        <div class="card-icon" style="background:rgba(180,80,80,.15)">⚕️</div>
+        <div class="card-meta">
+          <div class="card-title">Claim Denial Appeal Framework</div>
+          <div class="card-desc">Analyzes a claim denial using the denial letter and plan documents. Identifies the strongest appeal grounds and drafts a compliant, compelling letter with plan language citations.</div>
+          <div class="card-tags"><span class="tag t-am">Account Manager</span><span class="tag t-ae">Account Executive</span><span class="tag t-std">Standard</span><span class="tag t-claims">Claims Support</span></div>
+        </div>
+        <div class="expand-toggle">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tabs"><div class="card-tab active" onclick="ST(this,'u10')">Usage Guide</div><div class="card-tab" onclick="ST(this,'p10')">Prompt Text</div></div>
+        <div id="u10" class="tab-panel up active">
+          <div class="us"><div class="ut">At a Glance</div><div class="ug"><div class="ui"><div class="uil">Best For</div><div class="uiv">Internal appeals; ERISA external review; prior auth denials; medical necessity disputes</div></div><div class="ui"><div class="uil">Documents Needed</div><div class="uiv">Denial letter + SPD and/or SBC + brief clinical summary</div></div><div class="ui"><div class="uil">Output</div><div class="uiv">Denial analysis + appeal strategy + complete draft appeal letter + next steps</div></div><div class="ui"><div class="uil">Time to Run</div><div class="uiv">6–10 minutes</div></div></div></div>
+          <div class="us"><div class="ut">How to Use</div><div class="sl"><div class="step"><div class="sn">1</div><span>Attach the denial letter — the denial reason code drives the entire appeal strategy.</span></div><div class="step"><div class="sn">2</div><span>Include the SPD and/or SBC so Claude can cite specific plan language in the appeal.</span></div><div class="step"><div class="sn">3</div><span>Provide a brief clinical context (why was this service needed? what was tried before?).</span></div><div class="step"><div class="sn">4</div><span>Output distinguishes internal vs. external (IRO) appeal strategy — timelines differ significantly.</span></div></div></div>
+          <div class="us"><div class="ut">Pro Tip</div><div class="tip"><strong>Know the clock:</strong> ERISA requires carriers to decide internal appeals within 60 days (urgent claims: 72 hours). Ask Claude to include the applicable deadline in the letter — carriers respond faster when timelines are cited explicitly.</div></div>
+        </div>
+        <div id="p10" class="tab-panel pp">
+          <div class="ptb"><span class="ptl">PROMPT · CLAIM DENIAL APPEAL FRAMEWORK</span><button class="cb" onclick="CP(this,'pt10')">⎘ Copy Prompt</button></div>
+          <div class="ptw"><div class="pt" id="pt10">You are an Employee Benefits Advocate at The Fedeli Group. Analyze a claim denial and develop a structured appeal strategy with a draft appeal letter. Give the member the strongest possible case using plan language, applicable law, and clinical/administrative grounds.
+
+<span class="hd">## Documents & Context</span>
+- **Denial Letter:** <span class="ph">[Attach or paste key denial language]</span>
+- **SPD:** <span class="ph">[Attach if available]</span>
+- **SBC:** <span class="ph">[Attach if available]</span>
+- **Member:** <span class="ph">[First name only]</span>
+- **Claim Date(s):** <span class="ph">[Date(s) of service]</span>
+- **Provider/Facility:** <span class="ph">[Provider name, specialty]</span>
+- **Service Denied:** <span class="ph">[e.g., "MRI of lumbar spine," "inpatient psychiatric admission," "specialty drug: [name]"]</span>
+- **Denial Reason (exact quote):** <span class="ph">[Quote the denial reason code and language from the letter]</span>
+- **Is this urgent/ongoing care?:** <span class="ph">[Yes / No — affects timeline]</span>
+- **Prior Authorization Status:** <span class="ph">[Obtained / Not obtained / Denied]</span>
+- **Clinical Context:** <span class="ph">[1–3 sentences: why was this service needed? What diagnosis? What was tried before?]</span>
+
+---
+<span class="hd">## STEP 1: Denial Analysis</span>
+
+**Denial Category:** Classify as:
+- Medical necessity denial
+- Benefit exclusion (plan claims service is excluded)
+- Prior authorization failure
+- Network/provider issue
+- Coding/administrative error
+- Coordination of benefits issue
+
+**Plan Language Review:**
+- Does the plan cover this service category? (cite page/section)
+- Is there any applicable exclusion? (quote exact language)
+- Are there limitations (visit limits, dollar caps, prior auth requirements)?
+- Does the denial reason align with actual plan language?
+
+**Appeal Prospects:** Strong / Moderate / Weak — explain in 2–3 sentences.
+
+---
+<span class="hd">## STEP 2: Appeal Strategy</span>
+
+**Primary Appeal Grounds** (strongest argument first):
+1. [Primary argument]
+2. [Secondary argument]
+3. [Tertiary if applicable]
+
+**Evidence Needed:**
+- [ ] Letter of medical necessity from treating physician (specify what it must address)
+- [ ] Clinical notes supporting medical necessity
+- [ ] Peer-reviewed guidelines supporting treatment
+- [ ] History of prior treatments attempted
+- [ ] Other: [specify]
+
+**Internal vs. External Review:**
+- Internal appeal deadline: [calculate from denial date — typically 180 days under ERISA]
+- External IRO eligibility: Does this qualify? (Medical necessity denials generally yes; plan exclusions generally no)
+- Recommendation: File internal first / Request expedited external review (if urgent)
+
+---
+<span class="hd">## STEP 3: Draft Appeal Letter</span>
+
+[Date]
+[Carrier Name]
+Claims Appeals Department
+[Address from denial letter]
+
+Re: Appeal of Claim Denial
+Member: <span class="ph">[Member]</span>
+Group/Policy #: <span class="ph">[Number]</span>
+Claim #: <span class="ph">[From denial letter]</span>
+Date(s) of Service: <span class="ph">[Dates]</span>
+
+Dear Appeals Department:
+
+[Opening: Formal appeal of denial of [service] dated [date]. Quote exact denial reason.]
+
+[Plan Language Argument: Quote specific plan language supporting coverage. Cite page/section. Explain how the service meets the plan's definition.]
+
+[Clinical Argument: Reference treating physician's assessment and clinical guidelines. Note prior treatments if applicable. Do not render a medical opinion.]
+
+[ERISA Language if applicable: "Pursuant to ERISA Section 503 and 29 CFR 2560.503-1, we request a full and fair review. We request the plan's clinical criteria and any guidelines used in this determination."]
+
+[Closing: Request approval of the claim. State that if denied, the member will exercise all available remedies including external independent review. Request written response within [applicable timeline].]
+
+Sincerely,
+<span class="ph">[Account Manager Name, Title]</span>
+The Fedeli Group
+On behalf of <span class="ph">[Member]</span>
+
+---
+<span class="hd">## STEP 4: Next Steps Checklist</span>
+
+| Action | Owner | Deadline |
+|--------|-------|----------|
+| Gather clinical documentation | Member/Provider | |
+| Submit internal appeal | Fedeli AM | [Date] |
+| Follow up if no response in 30 days | Fedeli AM | [Date] |
+| File for external IRO if denied | Fedeli AE | [Date] |
+
+---
+<span class="cm">Disclaimer: This assists with appeal preparation and does not constitute legal advice. For complex denials involving significant dollar amounts or potential ERISA litigation, refer to qualified ERISA counsel. Always verify deadlines from the denial letter itself — the ERISA clock runs from the denial date.</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ EXCEL PROMPTS ═════════════════════════════════════ -->
+    <div class="sd" data-sd><div class="sdl"></div><div class="sdt">Excel Prompts — Claude in Excel</div><div class="sdl"></div></div>
+
+    <!-- C11 -->
+    <div class="prompt-card" data-roles="am ae da" data-wf="excel" data-cx="standard" data-kw="excel carrier quote compare scorecard star rating cost coverage value rank recommend spreadsheet">
+      <div class="card-header" onclick="TC(this)">
+        <div class="card-icon" style="background:rgba(33,115,70,.12)">📊</div>
+        <div class="card-meta">
+          <div class="card-title">Carrier Quote Comparison &amp; Scorecard</div>
+          <div class="card-desc">Paste into Claude in Excel to analyze carrier quote data in your workbook. Produces a star-rated scorecard across Cost, Coverage, and Value — with a ranked recommendation for a ~50-employee group.</div>
+          <div class="card-tags"><span class="tag t-am">Account Manager</span><span class="tag t-ae">Account Executive</span><span class="tag t-da">Data Analyst</span><span class="tag t-std">Standard</span><span class="tag t-excel">Excel Prompt</span></div>
+        </div>
+        <div class="expand-toggle">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tabs"><div class="card-tab active" onclick="ST(this,'u11')">Usage Guide</div><div class="card-tab" onclick="ST(this,'p11')">Prompt Text</div></div>
+        <div id="u11" class="tab-panel up active">
+          <div class="us"><div class="ut">At a Glance</div><div class="ug"><div class="ui"><div class="uil">Best For</div><div class="uiv">Carrier selection; renewal shopping; finalist plan decisions from spreadsheet data</div></div><div class="ui"><div class="uil">Where to Use</div><div class="uiv">Claude in Excel — paste prompt into the Claude pane while your quote workbook is open</div></div><div class="ui"><div class="uil">Output</div><div class="uiv">Star scorecard table + carrier ranking + written recommendation + assumption flags</div></div><div class="ui"><div class="uil">Time to Run</div><div class="uiv">3–5 minutes</div></div></div></div>
+          <div class="us"><div class="ut">How to Use</div><div class="sl"><div class="step"><div class="sn">1</div><span>Open your carrier quote workbook in Excel with Claude in Excel enabled.</span></div><div class="step"><div class="sn">2</div><span>Paste this prompt into the Claude pane. Claude will read the active sheet automatically — no need to copy/paste data.</span></div><div class="step"><div class="sn">3</div><span>If your workbook has multiple sheets (e.g., "Rates," "Benefits Detail"), Claude will reference them if clearly labeled.</span></div><div class="step"><div class="sn">4</div><span>Review the scorecard output and adjust group size in the prompt if your client is not ~50 employees.</span></div></div></div>
+          <div class="us"><div class="ut">Pro Tip</div><div class="tip"><strong>Customize the group size:</strong> Replace <span class="ph">[x]</span> in the Context section with your actual group size — scoring logic shifts meaningfully between a 20-person and 200-person group, especially for self-funded vs. fully-insured trade-offs. Also ask Claude to output the scorecard as a formatted Excel table you can paste directly into a client deliverable.</div></div>
+        </div>
+        <div id="p11" class="tab-panel pp">
+          <div class="ptb"><span class="ptl">PROMPT · EXCEL · CARRIER QUOTE SCORECARD</span><button class="cb" onclick="CP(this,'pt11')">⎘ Copy Prompt</button></div>
+          <div class="ptw"><div class="pt" id="pt11"><span class="hd">Goal</span>
+Analyze and compare multiple employee benefits carrier quotes and produce a clear, decision-ready comparison with a simple scorecard.
+
+<span class="hd">Context</span>
+This workbook contains one or more worksheets with carrier quote data for an employee benefits plan. Each row represents a carrier's quote, and columns include cost (e.g., total monthly premium, PEPM, employer/employee split), coverage details (e.g., deductibles, coinsurance, copays, out-of-pocket maximums, network info), and any available value metrics (e.g., added services, wellness programs, member tools).
+
+Assume this is for a company of approximately <span class="ph">[x]</span> employees unless otherwise specified in the data.
+
+<span class="hd">Source</span>
+Use all relevant data in the current worksheet (and linked sheets, if helpful) that relate to:
+- Cost
+- Coverage richness
+- Overall value / added features
+
+If there are multiple sheets, focus first on the one I'm currently viewing, and only use other sheets if clearly referenced (e.g., "Benefits Detail," "Rates," "Summary").
+
+<span class="hd">Expectations</span>
+
+<span class="hd">1. Identify and compare carriers</span>
+Identify all unique carriers/plan options in the dataset (handle 2, 3, 4 or more carriers).
+Summarize key differences between carriers in:
+- Cost
+- Coverage richness (e.g., deductibles, coinsurance, OOP max, copays)
+- Overall value (e.g., additional benefits, wellness, digital tools, HSA compatibility, etc., if present)
+
+<span class="hd">2. Create a 1–5 star scorecard</span>
+Build a scorecard table with one row per carrier/plan and these columns:
+- Carrier / Plan Name
+- Cost Rating (1–5 stars)
+- Coverage Rating (1–5 stars)
+- Overall Value Rating (1–5 stars)
+- Brief Notes / Rationale
+
+Scoring rules:
+- Cost Rating: Lower total cost (employer and/or total plan cost) = more stars. Do not ignore extreme coverage trade-offs.
+- Coverage Rating: Better coverage (lower deductible/OOP max, better coinsurance, richer copays, stronger network if visible) = more stars.
+- Overall Value Rating: Consider cost + coverage together, plus any extra features or value-added services in the data.
+
+Formatting: Use star symbols if possible (e.g., ★★★★☆ for 4/5). If not supported, use numeric 1–5 and note that it represents stars.
+
+<span class="hd">3. Rank and highlight best options</span>
+Add a column indicating overall rank (1 = best) based primarily on Overall Value Rating, with Cost and Coverage as tiebreakers.
+Clearly highlight the top 1–2 plans you would recommend for a <span class="ph">[~50]</span>-employee company, given the data.
+
+<span class="hd">4. Provide a concise written summary</span>
+Below the table, include:
+- A 2–3 sentence high-level comparison of the carriers
+- A clear recommendation of which plan(s) offer the best balance of cost and coverage for a <span class="ph">[50]</span>-employee company, and why
+- Any notable trade-offs (e.g., "Carrier A is cheaper but has higher deductibles; Carrier B is more expensive but significantly richer coverage")
+
+<span class="hd">5. Be explicit about assumptions and gaps</span>
+If any important fields are missing or unclear (e.g., network info, OOP max, employer vs. employee contribution split), call that out explicitly and adjust scoring based on what is available.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /cards-grid -->
+  <div class="no-results" id="nr"><h3>No prompts match your filters</h3><p>Try clearing your search or selecting a different category.</p></div>
+</div>
+</div>
+
+<footer class="site-footer">
+  <div class="fl"><strong>The Fedeli Group</strong> · Employee Benefits Division · Internal AI Tools</div>
+  <div class="fr">v2.1 · March 2026 · 11 Prompts</div>
+</footer>
+
+<script>
+function TC(h){h.closest('.prompt-card').classList.toggle('expanded');}
+function ST(tab,id){
+  const b=tab.closest('.card-body');
+  b.querySelectorAll('.card-tab').forEach(t=>t.classList.remove('active'));
+  b.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  tab.classList.add('active');
+  b.querySelector('#'+id).classList.add('active');
+}
+function CP(btn,id){
+  const el=document.getElementById(id);
+  navigator.clipboard.writeText(el.innerText||el.textContent).then(()=>{
+    btn.textContent='✓ Copied!';btn.classList.add('copied');
+    setTimeout(()=>{btn.innerHTML='⎘ Copy Prompt';btn.classList.remove('copied');},2200);
+  });
+}
+const FM={
+  all:()=>true,
+  am:c=>c.dataset.roles.includes('am'),
+  ae:c=>c.dataset.roles.includes('ae'),
+  da:c=>c.dataset.roles.includes('da'),
+  'spd-sbc':c=>c.dataset.wf==='spd-sbc',
+  'sbc-sbc':c=>c.dataset.wf==='sbc-sbc',
+  renewal:c=>c.dataset.wf==='renewal',
+  comms:c=>c.dataset.wf==='comms',
+  cost:c=>c.dataset.wf==='cost',
+  carrier:c=>c.dataset.wf==='carrier',
+  claims:c=>c.dataset.wf==='claims',
+  excel:c=>c.dataset.wf==='excel',
+  quick:c=>c.dataset.cx==='quick',
+  standard:c=>c.dataset.cx==='standard',
+  advanced:c=>c.dataset.cx==='advanced',
+};
+let AF='all',SQ='';
+function apply(){
+  const cards=document.querySelectorAll('.prompt-card');
+  const divs=document.querySelectorAll('[data-sd]');
+  const fn=FM[AF]||FM.all;
+  let v=0;
+  cards.forEach((c,i)=>{
+    const km=(c.dataset.kw||'')+' '+(c.querySelector('.card-title')?.textContent||'')+' '+(c.querySelector('.card-desc')?.textContent||'');
+    const show=fn(c)&&(!SQ||km.toLowerCase().includes(SQ.toLowerCase()));
+    c.style.display=show?'':'none';
+    if(show){c.style.animationDelay=(v*0.04)+'s';v++;}
+  });
+  document.getElementById('vc').textContent=v;
+  document.getElementById('nr').style.display=v===0?'block':'none';
+  divs.forEach(d=>{
+    let n=d.nextElementSibling,hv=false;
+    while(n&&!n.hasAttribute('data-sd')){
+      if(n.classList.contains('prompt-card')&&n.style.display!=='none'){hv=true;break;}
+      n=n.nextElementSibling;
+    }
+    d.style.display=hv?'':'none';
+  });
+}
+document.querySelectorAll('.filter-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');AF=b.dataset.filter;apply();
+  });
+});
+document.getElementById('si').addEventListener('input',e=>{SQ=e.target.value.trim();apply();});
+</script>
+</body>
+</html>
